@@ -162,12 +162,12 @@ app.get('/api/issues', async (req, res) => {
 
         if (projectId !== undefined) {
             result = await pool.query(
-                'SELECT * FROM issues WHERE project_id = $1 ORDER BY id',
+                'SELECT id, project_id AS "projectId", title, description, status FROM issues WHERE project_id = $1 ORDER BY id',
                 [projectId]
             );
         } else {
             result = await pool.query(
-                'SELECT * FROM issues ORDER BY id'
+                'SELECT id, project_id AS "projectId", title, description, status FROM issues ORDER BY id'
             );
         }
 
@@ -187,7 +187,7 @@ app.get('/api/issues/:id', async (req, res) => {
         const id = req.params.id;
 
         const result = await pool.query(
-            'SELECT * FROM issues WHERE id = $1',
+            'SELECT id, project_id AS "projectId", title, description, status FROM issues WHERE id = $1',
             [id]
         );
 
@@ -228,7 +228,7 @@ app.post('/api/issues', async (req, res) => {
             `INSERT INTO issues
              (project_id, title, description)
              VALUES ($1, $2, $3)
-             RETURNING *`,
+             RETURNING id, project_id AS "projectId", title, description, status`,
             [projectId, title.trim(), description.trim()]
         );
 
@@ -316,7 +316,7 @@ app.patch('/api/issues/:id', async (req, res) => {
                  description = COALESCE($2, description),
                  status = COALESCE($3, status)
              WHERE id = $4 AND status = $5
-             RETURNING *`,
+             RETURNING id, project_id AS "projectId", title, description, status`,
             [title ?? null, description ?? null,
                 status ?? null, id, currentStatus]
         );
@@ -374,12 +374,12 @@ app.get('/api/comments', async (req, res) => {
 
         if (issueId) {
             result = await pool.query(
-                'SELECT * FROM comments WHERE issue_id = $1 ORDER BY id',
+                'SELECT id, issue_id AS "issueId", author, content FROM comments WHERE issue_id = $1 ORDER BY id',
                 [issueId]
             );
         } else {
             result = await pool.query(
-                'SELECT * FROM comments ORDER BY id'
+                'SELECT id, issue_id AS "issueId", author, content FROM comments ORDER BY id'
             );
         }
 
@@ -396,7 +396,7 @@ app.get('/api/comments', async (req, res) => {
 app.get('/api/comments/:id', async (req, res) => {
     try {
         const result = await pool.query(
-            'SELECT * FROM comments WHERE id = $1',
+            'SELECT id, issue_id AS "issueId", author, content FROM comments WHERE issue_id = $1',
             [req.params.id]
         );
 
@@ -439,7 +439,7 @@ app.post('/api/comments', async (req, res) => {
 
         const result = await pool.query(
             `INSERT INTO comments (issue_id, author, content)
-             VALUES ($1, $2, $3) RETURNING *`,
+             VALUES ($1, $2, $3) RETURNING id, issue_id AS "issueId", author, content`,
             [issueId, author, content]
         );
 
@@ -486,7 +486,7 @@ app.patch('/api/comments/:id', async (req, res) => {
              SET author = COALESCE($1, author),
                  content = COALESCE($2, content)
              WHERE id = $3
-             RETURNING *`,
+             RETURNING id, issue_id AS "issueId", author, content`,
             [author, content, req.params.id]
         );
 

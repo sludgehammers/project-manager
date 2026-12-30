@@ -8,7 +8,6 @@ function Comments({ issueId }) {
     const [editingId, setEditingId] = useState(null);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
-    const [selectedIssue, setSelectedIssue] = useState(null);
 
     async function loadComments() {
         const data = await request(
