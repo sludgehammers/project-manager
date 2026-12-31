@@ -396,7 +396,7 @@ app.get('/api/comments', async (req, res) => {
 app.get('/api/comments/:id', async (req, res) => {
     try {
         const result = await pool.query(
-            'SELECT id, issue_id AS "issueId", author, content FROM comments WHERE issue_id = $1',
+            'SELECT id, issue_id AS "issueId", author, content FROM comments WHERE id = $1',
             [req.params.id]
         );
 
