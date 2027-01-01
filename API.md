@@ -94,7 +94,7 @@ Create comment POST /api/comments
 ```json
 {
 "issueId": 1,
-"author": "David",
+"author": "Camden",
 "content": "I will look into it"
 }
 ```
@@ -105,7 +105,7 @@ Create comment POST /api/comments
 {
 "id": 1,
 "issueId": 1,
-"author": "David",
+"author": "Camden",
 "content": "I will look into it"
 }
 ```
@@ -154,7 +154,7 @@ The patch responses have the same schemas as the single resource GET commands an
 
 ## A.5 Issue status workflow
 
-When an issue is created it starts as "open". When developers work on fixing an issue, it moves to "in_progress". Once the issue is fixed it becomes "closed". However, if an issue is in progress and work on it has paused it can become open again until work resumes. Closed issues can be reopened if the problem persists. The API will examine and evaluate each action so rules can't be bypassed.
+When an issue is created it starts as "open". When developers fix an issue, it moves to "in_progress". Once the issue is fixed it becomes "closed". However, an issue in progress can be pausde if no work is being done, and opened again once it begins again. Closed issues can be reopened if the problem persists. The API will examine and evaluate each action so rules can't be bypassed.
 
 | Current status | Permitted next status | Rejected next status |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ API URL: http://localhost:3000/api
 
 The paths in A.3 are relative to the base URL. POST requires all listed request fields. Text fields must not be blank. PATCH preserves omitted fields. For successful GET requests, collection routes return a JSON array and individual routes return one object. The single-resource examples in A.4 show the response format for GET (200), POST (201) and PATCH (200). DELETE returns 204 with an empty body.
 
-The following examples supplement the report examples and are illustrative, not recorded test results.
+The following examples are just illustrative.
 
 PATCH /api/projects/1: example request
 
@@ -227,7 +227,7 @@ GET /api/comments?issueId=1: example response (200)
   {
     "id": 1,
     "issueId": 1,
-    "author": "David",
+    "author": "Camden",
     "content": "I will look into it"
   }
 ]
